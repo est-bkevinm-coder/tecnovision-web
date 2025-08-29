@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería Vertical Automática Completa</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+  }
+
+  h1 {
+    text-align: center;
+    color: #004080;
+  }
+
+  .galeria-container {
+    max-width: 700px;
+    height: 80vh;
+    margin: auto;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .galeria {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: absolute;
+    width: 100%;
+  }
+
+  .producto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .producto img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+
+  .producto-info h3 {
+    margin: 0 0 5px 0;
+    color: #004080;
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .producto-info p {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h1>Galería Vertical Automática Completa</h1>
+
+<div class="galeria-container">
+  <div class="galeria" id="galeria">
+
+    <!-- Todos los productos que me enviaste -->
+
+    <div class="producto">
+      <img src="img/laptop.jpg" alt="Laptop Profesional">
+      <div class="producto-info">
+        <h3>Laptop Profesional</h3>
+        <p>Potente equipo portátil para trabajo y estudio.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/laptop2.jpg" alt="Laptop Estudiante">
+      <div class="producto-info">
+        <h3>Laptop Estudiante</h3>
+        <p>Ideal para tareas básicas y navegación.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/laptop3.jpg" alt="Laptop Gamer ASUS">
+      <div class="producto-info">
+        <h3>Laptop Gamer ASUS</h3>
+        <p>Gráficos avanzados y alto rendimiento.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/impresora.jpg" alt="Impresora Multifuncional">
+      <div class="producto-info">
+        <h3>Impresora Multifuncional</h3>
+        <p>Imprime, escanea y copia con rapidez.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/impresora2.jpg" alt="Impresora Láser">
+      <div class="producto-info">
+        <h3>Impresora Láser</h3>
+        <p>Alta velocidad y calidad profesional.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/impresora3.jpg" alt="Impresora Epson EcoTank">
+      <div class="producto-info">
+        <h3>Impresora Epson EcoTank</h3>
+        <p>Impresión económica y sin cartuchos.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/monitor.jpg" alt="Monitor LED 24">
+      <div class="producto-info">
+        <h3>Monitor LED 24"</h3>
+        <p>Resolución Full HD con colores vivos.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/monitor3.jpg" alt="Monitor Samsung 27">
+      <div class="producto-info">
+        <h3>Monitor Samsung 27"</h3>
+        <p>Pantalla LED Full HD, ideal para oficina y gaming.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/monitor2.jpg" alt="Monitor LG UltraWide">
+      <div class="producto-info">
+        <h3>Monitor LG UltraWide 29"</h3>
+        <p>Formato panorámico para multitarea y diseño gráfico.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/monitor3.jpg" alt="Monitor HP 22">
+      <div class="producto-info">
+        <h3>Monitor HP 22"</h3>
+        <p>Compacto y eficiente para espacios pequeños.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/teclado1.jpg" alt="Teclado Mecánico RGB">
+      <div class="producto-info">
+        <h3>Teclado Mecánico RGB</h3>
+        <p>Iluminación personalizable y alta durabilidad.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/teclado2.jpg" alt="Teclado Inalámbrico Logitech">
+      <div class="producto-info">
+        <h3>Teclado Inalámbrico Logitech</h3>
+        <p>Conexión Bluetooth y batería de larga duración.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/teclado3.jpg" alt="Teclado Numérico USB">
+      <div class="producto-info">
+        <h3>Teclado Numérico USB</h3>
+        <p>Ideal para tareas contables y de oficina.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/camara1.jpg" alt="Cámara Web HD">
+      <div class="producto-info">
+        <h3>Cámara Web HD</h3>
+        <p>Videollamadas nítidas y micrófono integrado.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/camara2.jpg" alt="Cámara de Seguridad WiFi">
+      <div class="producto-info">
+        <h3>Cámara de Seguridad WiFi</h3>
+        <p>Vigilancia remota desde tu celular.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/bocina1.jpg" alt="Bocina Bluetooth JBL">
+      <div class="producto-info">
+        <h3>Bocina Bluetooth JBL</h3>
+        <p>Sonido potente y resistente al agua.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/bocina2.jpg" alt="Bocina Portátil Sony">
+      <div class="producto-info">
+        <h3>Bocina Portátil Sony</h3>
+        <p>Compacta, ideal para exteriores y viajes.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/router1.jpg" alt="Router TP-Link AC1200">
+      <div class="producto-info">
+        <h3>Router TP-Link AC1200</h3>
+        <p>WiFi rápido para toda la casa.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/router2.jpg" alt="Router Mesh Xiaomi">
+      <div class="producto-info">
+        <h3>Router Mesh Xiaomi</h3>
+        <p>Cobertura total y fácil instalación.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/mouse2.jpg" alt="Mouse Gamer Redragon">
+      <div class="producto-info">
+        <h3>Mouse Gamer Redragon</h3>
+        <p>Alta precisión y luces LED.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/mouse3.jpg" alt="Mouse Vertical Ergonómico">
+      <div class="producto-info">
+        <h3>Mouse Vertical Ergonómico</h3>
+        <p>Previene molestias en la muñeca.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/audifono.jpg" alt="Audífonos Bluetooth">
+      <div class="producto-info">
+        <h3>Audífonos Bluetooth</h3>
+        <p>Sonido envolvente y batería duradera.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/audifono2.jpg" alt="Audífonos Sony WH-1000XM4">
+      <div class="producto-info">
+        <h3>Audífonos Sony WH-1000XM4</h3>
+        <p>Cancelación de ruido y sonido premium.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/usb.jpg" alt="Memoria USB 64GB">
+      <div class="producto-info">
+        <h3>Memoria USB 64GB</h3>
+        <p>Almacenamiento portátil y rápido.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="img/hub.jpg" alt="Hub USB 4 Puertos">
+      <div class="producto-info">
+        <h3>Hub USB 4 Puertos</h3>
+        <p>Conecta varios dispositivos a la vez.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const galeria = document.getElementById('galeria');
+  let posicion = 0;
+  let velocidad = 0.5; // Ajusta la velocidad de desplazamiento
+
+  function animarGaleria() {
+    posicion -= velocidad;
+    if (Math.abs(posicion) > galeria.scrollHeight - galeria.parentElement.offsetHeight) {
+      posicion = 0;
+    }
+    galeria.style.top = posicion + "px";
+    requestAnimationFrame(animarGaleria);
+  }
+
+  animarGaleria();
+</script>
+<!-- Botón para volver a la principal -->
+<div style="text-align:center; margin-bottom: 20px;">
+  <a href="index.html" style="
+      display:inline-block;
+      padding:10px 20px;
+      background-color:#004080;
+      color:white;
+      text-decoration:none;
+      border-radius:5px;
+      font-weight:bold;
+      ">⬅ Volver a la Principal</a>
+</div>
+</body>
+</html>

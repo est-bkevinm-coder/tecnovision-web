@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TecnoVisión S.A. - Contacto</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet CSS para el mapa -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+z3cXn6m0FMr1x40Q06p7o0uWv4hWv8n2Ml8vmPaM="
+    crossorigin=""
+  />
+  <style>
+    /* --- Estilos adicionales para mejorar diseño de Contacto --- */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+    header {
+      background: #003366;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #ffcc00;
+    }
+    nav a.active {
+      border-bottom: 2px solid #ffcc00;
+    }
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #003366;
+      margin-bottom: 15px;
+    }
+    #contacto p {
+      margin: 8px 0;
+      font-size: 1.1em;
+    }
+    #map {
+      height: 400px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    footer {
+      background: #003366;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    footer .redes a {
+      color: #ffcc00;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: bold;
+    }
+    footer .redes a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TecnoVisión S.A.</div>
+  <nav id="navbar">
+    <a href="index.html">Inicio</a>
+    <a href="galeria.html">Galería</a>
+    <a href="presupuesto.html">Presupuesto</a>
+    <a href="contacto.html" class="active">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section id="contacto">
+    <h2>Contáctanos</h2>
+    <p><strong>📍 Dirección:</strong> Calle Falsa 123, Managua, Nicaragua</p>
+    <p><strong>📞 Teléfono:</strong> +505 5818 9609</p>
+    <p><strong>📧 Email:</strong> contacto@tecnovision.com</p>
+    <p><strong>📷 Instagram:</strong> 
+      <a href="https://www.instagram.com/kevinmartinez1847?igsh=YzlqMDBwaTIzN3h4" 
+         target="_blank" style="color:#003366; font-weight:bold;">
+         @kevinmartinez1847
+      </a>
+    </p>
+
+    <!-- Mapa interactivo -->
+    <div id="map"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="redes">
+    <a href="https://www.facebook.com" target="_blank">Facebook</a> |
+    <a href="https://www.twitter.com" target="_blank">Twitter</a> |
+    <a href="https://www.instagram.com/kevinmartinez1847?igsh=YzlqMDBwaTIzN3h4" target="_blank">Instagram</a>
+  </div>
+  <p>📍 Dirección: Calle Falsa 123, Managua, Nicaragua</p>
+  <p>© 2025 TecnoVisión S.A. - Todos los derechos reservados</p>
+</footer>
+
+<!-- Leaflet JS para el mapa -->
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-oK5aX+JLRwEm5vZOxdr5XPd2F7aYQ1qT8c6R9jR0vQo="
+  crossorigin=""
+></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Configurar mapa en Managua
+    const map = L.map('map').setView([12.1357, -86.2514], 13);
+
+    // Cargar capa de mapa
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    // Marcador en la dirección de TecnoVisión
+    L.marker([12.1357, -86.2514])
+      .addTo(map)
+      .bindPopup('<b>TecnoVisión S.A.</b><br>Calle Falsa 123, Managua')
+      .openPopup();
+  });
+</script>
+</body>
+</html>

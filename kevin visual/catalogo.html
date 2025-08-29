@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Online | TecnoVisión S.A.</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; }
+    header { background:#004080; color:white; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { font-size:22px; }
+    .btn-home { background:#ffcc00; border:none; padding:10px 15px; border-radius:5px; cursor:pointer; font-weight:bold; font-size:16px; }
+
+    /* 🎨 Galería de productos */
+    .galeria { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; padding:20px; }
+    .producto { background:white; border-radius:10px; overflow:hidden; box-shadow:0 2px 5px rgba(0,0,0,0.2); text-align:center; transition:transform 0.2s; }
+    .producto:hover { transform:translateY(-5px); } /* animación ligera */
+    .producto img { width:100%; height:180px; object-fit:cover; }
+    .producto h3 { color:#004080; margin:10px 0 5px; font-size:18px; }
+    .precio { font-weight:bold; color:#008000; font-size:16px; }
+    .btn-carrito { background:#ff6600; color:white; border:none; padding:12px; border-radius:5px; cursor:pointer; margin:12px 0; width:85%; font-size:16px; font-weight:bold; }
+    .btn-carrito:hover { background:#e65c00; }
+
+    /* 🎨 Carrito */
+    .carrito { position:fixed; top:15px; right:20px; background:#004080; color:white; padding:12px 18px; border-radius:8px; cursor:pointer; font-size:16px; }
+    #modalCarrito { display:none; position:fixed; top:70px; right:40px; background:white; color:#004080; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.3); width:350px; }
+    #modalCarrito h3 { margin-top:0; }
+    #modalCarrito ul { list-style:none; padding:0; max-height:200px; overflow-y:auto; }
+    #modalCarrito li { display:flex; align-items:center; margin-bottom:10px; }
+    #modalCarrito img { width:50px; height:50px; margin-right:10px; border-radius:5px; }
+    #modalCarrito button { margin-top:10px; cursor:pointer; width:100%; padding:12px; border:none; border-radius:5px; font-size:16px; font-weight:bold; }
+    #modalCarrito button:first-of-type { background:#888; color:white; }
+    #modalCarrito button:last-of-type { background:#004080; color:white; }
+
+    /* 🎨 Pago ficticio */
+    #pago-container { display:none; padding:20px; background:#fff; border-radius:10px; margin:20px; box-shadow:0 2px 5px rgba(0,0,0,0.2); }
+    .btn-pago { background:#008000; color:white; padding:12px; border:none; border-radius:5px; cursor:pointer; width:100%; margin-top:10px; font-size:16px; font-weight:bold; }
+    .btn-pago:hover { background:#006400; }
+
+    /* 🎨 Datos cliente */
+    #datos-cliente { display:none; margin-top:20px; }
+    #datos-cliente input { width:100%; padding:10px; margin:5px 0; border:1px solid #ccc; border-radius:5px; font-size:15px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TecnoVisión S.A.</h1>
+    <button class="btn-home" onclick="window.location.href='index.html'">Volver</button>
+  </header>
+
+  <div class="carrito">🛒 Carrito: <span id="contador">0</span></div>
+
+  <!-- 📦 Productos -->
+  <div class="galeria" id="galeria">
+   </div><div class="galeria" id="galeria"> <div class="producto laptop"><img src="img/laptop.jpg" alt="Laptop Profesional"><h3>Laptop Profesional</h3><p class="precio">$980.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto laptop"><img src="img/laptop2.jpg" alt="Laptop Estudiante"><h3>Laptop Estudiante</h3><p class="precio">$620.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto laptop"><img src="img/laptop3.jpg" alt="Laptop Gamer ASUS"><h3>Laptop Gamer ASUS</h3><p class="precio">$1200.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto impresora"><img src="img/impresora.jpg" alt="Impresora Multifuncional"><h3>Impresora Multifuncional</h3><p class="precio">$220.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto impresora"><img src="img/impresora2.jpg" alt="Impresora Láser"><h3>Impresora Láser</h3><p class="precio">$340.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto impresora"><img src="img/impresora3.jpg" alt="Impresora Epson EcoTank"><h3>Impresora Epson EcoTank</h3><p class="precio">$410.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto monitor"><img src="img/monitor.jpg" alt="Monitor LED 24"><h3>Monitor LED 24"</h3><p class="precio">$180.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto monitor"><img src="img/monitor3.jpg" alt="Monitor HP 22"><h3>Monitor HP 22"</h3><p class="precio">$150.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto teclado"><img src="img/teclado1.jpg" alt="Teclado Mecánico RGB"><h3>Teclado Mecánico RGB</h3><p class="precio">$45.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto teclado"><img src="img/teclado2.jpg" alt="Teclado Inalámbrico Logitech"><h3>Teclado Inalámbrico Logitech</h3><p class="precio">$28.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto teclado"><img src="img/teclado3.jpg" alt="Teclado Numérico USB"><h3>Teclado Numérico USB</h3><p class="precio">$15.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto camara"><img src="img/camara1.jpg" alt="Cámara Web HD"><h3>Cámara Web HD</h3><p class="precio">$32.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto camara"><img src="img/camara2.jpg" alt="Cámara Seguridad WiFi"><h3>Cámara Seguridad WiFi</h3><p class="precio">$65.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto bocina"><img src="img/bocina1.jpg" alt="Bocina JBL"><h3>Bocina JBL</h3><p class="precio">$55.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto bocina"><img src="img/bocina2.jpg" alt="Bocina Sony"><h3>Bocina Sony</h3><p class="precio">$48.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto router"><img src="img/router1.jpg" alt="Router TP-Link"><h3>Router TP-Link AC1200</h3><p class="precio">$39.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto router"><img src="img/router2.jpg" alt="Router Mesh Xiaomi"><h3>Router Mesh Xiaomi</h3><p class="precio">$75.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto mouse"><img src="img/mouse.jpg" alt="Mouse Gamer"><h3>Mouse Gamer Redragon</h3><p class="precio">$29.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto mouse"><img src="img/mouse2.jpg" alt="Mouse Vertical"><h3>Mouse Vertical Ergonómico</h3><p class="precio">$22.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto audifono"><img src="img/audifono.jpg" alt="Audífonos Bluetooth"><h3>Audífonos Bluetooth</h3><p class="precio">$35.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto audifono"><img src="img/audifono2.jpg" alt="Audífonos Sony WH-1000XM4"><h3>Audífonos Sony WH-1000XM4</h3><p class="precio">$210.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto accesorio"><img src="img/usb.jpg" alt="Memoria USB 64GB"><h3>Memoria USB 64GB</h3><p class="precio">$12.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> <div class="producto accesorio"><img src="img/hub.jpg" alt="Hub USB 4 Puertos"><h3>Hub USB 4 Puertos</h3><p class="precio">$18.00</p><button class="btn-carrito" onclick="agregarCarrito(event)">Agregar al carrito</button></div> </div>
+
+
+  <!-- 🛒 Modal Carrito -->
+  <div id="modalCarrito">
+    <h3>Carrito</h3>
+    <ul id="listaCarrito"></ul>
+    <button onclick="cerrarModalCarrito()">❌ Cerrar</button>
+    <button onclick="mostrarPago()">💳 Proceder al pago</button>
+  </div>
+
+  <!-- 💳 Pago ficticio -->
+  <div id="pago-container">
+    <h3>Simulación de pago</h3>
+    <p>Este es un pago ficticio solo para pruebas.</p>
+    <button class="btn-pago" onclick="confirmarPago()">💳 Pagar ahora (ficticio)</button>
+
+    <!-- 📍 Datos cliente -->
+    <div id="datos-cliente">
+      <h3>Datos de entrega</h3>
+      <input type="text" id="nombre" placeholder="Nombre completo">
+      <input type="text" id="telefono" placeholder="Teléfono">
+      <input type="text" id="direccion" placeholder="Dirección de entrega">
+      <button class="btn-pago" onclick="enviarWhatsApp()">📩 Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    let contador=0;
+    let productosCarrito=[];
+    let pagoRealizado=false;
+
+    function agregarCarrito(event){
+      const producto=event.target.closest('.producto');
+      const nombre=producto.querySelector('h3').innerText;
+      const precio=producto.querySelector('.precio').innerText;
+      const img=producto.querySelector('img').src;
+      productosCarrito.push({nombre,precio,img});
+      contador++;
+      document.getElementById('contador').innerText=contador;
+    }
+
+    document.querySelector('.carrito').onclick=function(){
+      const lista=document.getElementById('listaCarrito');
+      lista.innerHTML='';
+      if(productosCarrito.length===0){ lista.innerHTML='<li>No hay productos en el carrito.</li>'; }
+      else{
+        productosCarrito.forEach((p)=>{
+          const li=document.createElement('li');
+          li.innerHTML=`<img src="${p.img}" alt="${p.nombre}"> ${p.nombre} - ${p.precio}`;
+          lista.appendChild(li);
+        });
+      }
+      document.getElementById('modalCarrito').style.display='block';
+    }
+
+    function cerrarModalCarrito(){ document.getElementById('modalCarrito').style.display='none'; }
+
+    function mostrarPago(){
+      if(productosCarrito.length===0){
+        alert("Agrega productos al carrito primero.");
+        return;
+      }
+      document.getElementById("pago-container").style.display="block";
+      document.getElementById('modalCarrito').style.display='none';
+    }
+
+    function confirmarPago(){
+      alert("✅ Pago ficticio realizado con éxito.\nAhora ingresa tus datos de entrega.");
+      pagoRealizado = true;
+      document.getElementById("datos-cliente").style.display="block";
+    }
+
+    function enviarWhatsApp(){
+      if(!pagoRealizado){
+        alert('Debes simular el pago antes de enviar el pedido.');
+        return;
+      }
+
+      let nombre=document.getElementById("nombre").value;
+      let telefono=document.getElementById("telefono").value;
+      let direccion=document.getElementById("direccion").value;
+
+      if(!nombre||!telefono||!direccion){
+        alert("Por favor, completa todos los datos.");
+        return;
+      }
+
+      let mensaje='📦 *Nuevo pedido (simulado)* %0A';
+      mensaje+=`👤 Nombre: ${nombre}%0A📞 Teléfono: ${telefono}%0A🏠 Dirección: ${direccion}%0A%0A*Productos:*%0A`;
+
+      productosCarrito.forEach((p,i)=>{
+        mensaje+=`${i+1}. ${p.nombre} - ${p.precio}%0A`;
+      });
+
+      const numero='+50558189609';
+      window.open(`https://wa.me/${numero}?text=${mensaje}`,'_blank');
+    }
+  </script>
+</body>
+</html>

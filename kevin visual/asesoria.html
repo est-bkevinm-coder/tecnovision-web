@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Asesoría Profesional | TecnoVisión S.A.</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #004080, #0066cc);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: #003366;
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .contenedor {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      animation: slideIn 0.8s ease-out;
+    }
+
+    .card h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #004080;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    input, select, textarea {
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #004080;
+      box-shadow: 0 0 8px rgba(0,64,128,0.3);
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    button {
+      padding: 15px;
+      background: #25D366;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #128C7E;
+    }
+
+    @keyframes slideIn {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #003366;
+      color: white;
+    }
+  </style>
+  <script>
+    function enviarWhatsApp(event) {
+      event.preventDefault();
+      const nombre = document.getElementById("nombre").value;
+      const tipo = document.getElementById("tipo").value;
+      const mensaje = document.getElementById("mensaje").value;
+
+      const texto = `Hola, soy ${nombre}. Quiero asesoría en: ${tipo}. Mensaje: ${mensaje}`;
+      const url = "https://wa.me/50558189609?text=" + encodeURIComponent(texto);
+
+      window.open(url, "_blank");
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Asesoría Profesional</h1>
+  </header>
+
+  <div class="contenedor">
+    <div class="card">
+      <h2>Solicita tu asesoría</h2>
+      <form onsubmit="enviarWhatsApp(event)">
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <select id="tipo" required>
+          <option value="">Selecciona un tipo de asesoría</option>
+          <option value="compra de equipos">Compra de equipos</option>
+          <option value="reparación">Reparación</option>
+          <option value="instalación de redes">Instalación de redes</option>
+          <option value="otro">Otro</option>
+        </select>
+        <textarea id="mensaje" placeholder="Cuéntanos qué necesitas..." required></textarea>
+        <button type="submit">Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 TecnoVisión S.A. | Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>
